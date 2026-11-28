@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import { useMutation, useQuery } from 'convex/react'
 import { api } from '@/convex/_generated/api'
@@ -19,6 +19,27 @@ import type { ResumeMergeMode } from '@/lib/mergeResumeImport'
 import { isUnlimited, type ActionType } from '@/lib/plan-limits'
 import { features } from '@/config/features'
 import { applicationResumes } from '@/lib/applicationResumes'
+import { openCookieSettings } from './CookieConsent'
+import '../styles/app-shell.css'
+
+const FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&display=swap'
+
+function LogoMark() {
+  return <img src="/logo-mark.png" alt="" width={30} height={35} />
+}
+
+function AppFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href={FONTS_HREF} />
+      <meta name="theme-color" content="#f4f7fb" />
+      <div className="rm-app">{children}</div>
+    </>
+  )
+}
 
 // Default empty form data
 const getDefaultFormData = () => ({
@@ -166,6 +187,12 @@ export default function Content() {
     // Bumped when the user opens another record, so an in-flight autosave
     // cannot write the previous id back over that choice.
     const navigationEpoch = useRef(0)
+
+    useLayoutEffect(() => {
+      const html = document.documentElement
+      html.dataset.app = ''
+      return () => html.removeAttribute('data-app')
+    }, [])
 
     useEffect(() => {
       const url = new URLSearchParams(window.location.search).get('tailorUrl')
@@ -831,12 +858,12 @@ export default function Content() {
     // Show loading state
     if (isLoadingResume && resumes === undefined) {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin text-4xl mb-4">⏳</div>
-            <p className="text-gray-600">Loading your resumes...</p>
+        <AppFrame>
+          <div className="rm-loading flex-1 content-center" role="status">
+            <span className="rm-spinner" aria-hidden="true" />
+            <p>Loading your resumes...</p>
           </div>
-        </div>
+        </AppFrame>
       )
     }
     
@@ -850,21 +877,15 @@ export default function Content() {
       resumeEntryPhase === 'import_review'
     
     return (
-      <>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-        <div className="max-w-[1920px] mx-auto">
-          {/* Navigation bar */}
-          <header className="relative z-20 border-b border-gray-200 bg-white">
-            <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
-              <div className="col-start-1 row-start-1 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg md:h-24 md:w-24">
-                <img
-                  src="/logo-mirror.jpg"
-                  alt="RoleMirror"
-                  className="h-full w-full object-contain"
-                />
-              </div>
+      <AppFrame>
+          <header className="rm-nav">
+            <div className="rm-wrap rm-nav__bar">
+              <a className="rm-nav__logo" href="/" aria-label="RoleMirror">
+                <LogoMark />
+                <span aria-hidden="true">RoleMirror</span>
+              </a>
 
-              <div className="col-span-3 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:pr-14">
+              <div className="rm-nav__work">
                 {showResumeSwitcher && (
                   <ResumeSwitcher
                     resumes={resumes}
@@ -878,23 +899,25 @@ export default function Content() {
                 )}
 
                 {hasStartedEditing && !isLoadingResume && (
-                  <div className="mt-1 text-xs text-gray-500 sm:text-right">
+                  <div className="rm-save" role="status">
                     {isSaving ? (
-                      <span className="flex items-center gap-1.5 sm:justify-end">
-                        <span className="animate-spin">💾</span>
+                      <>
+                        <span className="rm-spinner rm-spinner--sm" aria-hidden="true" />
                         <span>Saving...</span>
-                      </span>
+                      </>
                     ) : lastSaved ? (
-                      <span className="flex items-center gap-1.5 sm:justify-end">
-                        <span>✓</span>
+                      <>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                          <path d="m3.5 8.4 2.8 2.8 6.2-6.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                         <span>Saved {lastSaved.toLocaleTimeString()}</span>
-                      </span>
+                      </>
                     ) : null}
                   </div>
                 )}
               </div>
 
-              <div className="col-start-3 row-start-1 justify-self-end sm:absolute sm:right-6 sm:top-1/2 sm:z-30 sm:-translate-y-1/2">
+              <div className="rm-nav__user">
                 <UserButton
                   appearance={{
                     elements: {
@@ -906,15 +929,18 @@ export default function Content() {
             </div>
           </header>
 
-          <div className="min-w-0 px-4 pb-6 pt-4 sm:px-6 md:pt-8">
+          <main className="rm-main">
+          <div className="rm-wrap min-w-0">
             {discoveredJob && (
-              <div className="mx-auto mb-4 max-w-5xl rounded-lg border border-blue-200 bg-white px-4 py-3 text-sm text-slate-800">
-                <p className="font-medium">Use this discovered role: {discoveredJob.title} at {discoveredJob.companyName}</p>
-                <p className="mt-1 text-slate-600">The description is copied into a new application. It does not invent experience.</p>
+              <div className="rm-panel mx-auto mb-6 flex max-w-5xl flex-col gap-4 px-5 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="min-w-0">
+                  <p className="font-medium text-gray-900">Use this discovered role: {discoveredJob.title} at {discoveredJob.companyName}</p>
+                  <p className="mt-1 text-gray-600">The description is copied into a new application. It does not invent experience.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => { void handleCreateApplication(discoveredJob.text, discoveredJob.title) }}
-                  className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-blue-600 px-4 text-sm font-semibold text-white active:bg-blue-800 sm:w-auto"
+                  className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto"
                 >
                   New application with this job
                 </button>
@@ -933,9 +959,9 @@ export default function Content() {
                 onUpgradeRequired={handleImportUpgradeRequired}
               />
             ) : isLoadingResume ? (
-              <div className="max-w-5xl mx-auto mt-12 text-center">
-                <div className="animate-spin text-4xl mb-4">⏳</div>
-                <p className="text-gray-600">Loading resume...</p>
+              <div className="rm-loading" role="status">
+                <span className="rm-spinner" aria-hidden="true" />
+                <p>Loading resume...</p>
               </div>
             ) : features.careerRecord && formData.kind === 'master' ? (
               <MasterCareerPanel
@@ -977,7 +1003,7 @@ export default function Content() {
               </div>
             ) : (
               // Responsive side-by-side layout during form filling
-              <div className={`grid min-w-0 gap-4 sm:gap-6 ${showForm && showPreview ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} ${showPreview ? 'lg:h-[calc(100vh-220px)]' : ''}`}>
+              <div className={`grid min-w-0 gap-4 sm:gap-6 ${showForm && showPreview ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} ${showPreview ? 'lg:h-[calc(100svh-152px)]' : ''}`}>
                 {/* Form Section - Left on desktop, top on mobile */}
                 {showForm && (
                   <div className={`min-w-0 ${showPreview ? 'lg:order-1' : ''} ${showPreview ? 'lg:flex lg:flex-col lg:min-h-0 lg:overflow-hidden' : ''}`}>
@@ -1024,13 +1050,24 @@ export default function Content() {
               </div>
             )}
           </div>
-  
-          {/* Footer */}
-          <div className="text-center py-6 px-4 text-gray-500 text-sm">
-            <p>© 2026 RoleMirror. All rights reserved.</p>
-          </div>
-        </div>
-      </div>
+          </main>
+
+          <footer className="rm-footer">
+            <div className="rm-wrap rm-footer__bar">
+              <span className="rm-footer__mark">
+                <LogoMark />
+                RoleMirror
+              </span>
+              <div className="rm-footer__legal">
+                <p>© 2026 RoleMirror. All rights reserved.</p>
+                <a href="/privacy">Privacy policy</a>
+                <a href="/terms">Terms of service</a>
+                <button type="button" onClick={openCookieSettings}>
+                  Cookie settings
+                </button>
+              </div>
+            </div>
+          </footer>
       
       {/* Upgrade Modal */}
       <UpgradeModal
@@ -1039,6 +1076,6 @@ export default function Content() {
         action={upgradeModalAction}
         plan={plan}
       />
-      </>
+      </AppFrame>
     )
 }

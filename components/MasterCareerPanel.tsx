@@ -96,7 +96,7 @@ export default function MasterCareerPanel({
   }
 
   return (
-    <div className="mx-auto max-w-3xl rounded-xl bg-white p-6 shadow-lg sm:p-8">
+    <div className="rm-panel mx-auto max-w-3xl p-6 sm:p-10">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">Career record</p>
       <h2 className="mt-1 text-2xl font-semibold text-slate-900">Dump the work before anyone drafts a resume</h2>
       <p className="mt-2 text-sm text-slate-600">
@@ -130,7 +130,7 @@ export default function MasterCareerPanel({
           type="button"
           onClick={() => void askQuestions()}
           disabled={busy !== null || (formData.rawDump || '').trim().length < 40}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="inline-flex min-h-11 items-center rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
         >
           {busy === 'ask' ? 'Reading…' : qa.length ? 'Ask more questions' : 'Ask clarifying questions'}
         </button>

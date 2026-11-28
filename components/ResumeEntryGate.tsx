@@ -162,14 +162,14 @@ export default function ResumeEntryGate({
 
   if (phase === 'choose') {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 md:p-10">
+      <div className="rm-panel mx-auto max-w-3xl p-5 sm:p-8 md:p-12">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">
           New resume
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-gray-900 md:text-3xl">
+        <h1 className="mt-3 text-[32px] leading-[1.08] text-gray-900 md:text-[48px]">
           How would you like to start?
         </h1>
-        <p className="mt-2 text-sm text-gray-600 md:text-base">
+        <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-gray-600 md:text-base">
           Import a text-based PDF to pre-fill your details, or start with a blank resume. Text-based PDFs only
           (no scanned images), up to 5&nbsp;MB — same limits as the free scanner.
         </p>
@@ -177,9 +177,9 @@ export default function ResumeEntryGate({
           <button
             type="button"
             onClick={() => onPhaseChange('import_upload')}
-            className="rounded-xl border-2 border-blue-200 bg-blue-50/80 p-6 text-left transition hover:border-blue-400 hover:bg-blue-50"
+            className="rounded-[20px] border-[1.5px] border-blue-600 bg-blue-50 p-6 text-left transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-blue-100 active:translate-y-0 motion-reduce:transform-none"
           >
-            <p className="text-lg font-semibold text-gray-900">Import existing resume (PDF)</p>
+            <p className="text-lg font-medium text-gray-900">Import existing resume (PDF)</p>
             <p className="mt-2 text-sm text-gray-600">
               We&apos;ll extract your contact info, experience, education, and skills. You&apos;ll still add the
               job description in the next step.
@@ -188,9 +188,9 @@ export default function ResumeEntryGate({
           <button
             type="button"
             onClick={onStartFresh}
-            className="rounded-xl border border-gray-200 bg-gray-50/80 p-6 text-left transition hover:border-gray-300 hover:bg-white"
+            className="rounded-[20px] border border-gray-200 bg-gray-50 p-6 text-left transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-gray-100 active:translate-y-0 motion-reduce:transform-none"
           >
-            <p className="text-lg font-semibold text-gray-900">Start from scratch</p>
+            <p className="text-lg font-medium text-gray-900">Start from scratch</p>
             <p className="mt-2 text-sm text-gray-600">
               Empty form — fill everything manually. Best if you don&apos;t have a PDF handy.
             </p>
@@ -202,7 +202,7 @@ export default function ResumeEntryGate({
 
   if (phase === 'import_upload') {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 md:p-10">
+      <div className="rm-panel mx-auto max-w-3xl p-5 sm:p-8 md:p-12">
         <button
           type="button"
           onClick={() => {
@@ -240,7 +240,7 @@ export default function ResumeEntryGate({
 
   // import_review
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 md:p-10">
+    <div className="rm-panel mx-auto max-w-3xl p-5 sm:p-8 md:p-12">
       <button
         type="button"
         onClick={() => {
@@ -325,7 +325,7 @@ export default function ResumeEntryGate({
               type="button"
               disabled={!extracted}
               onClick={() => extracted && onFinishImport(extracted, mergeMode)}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-blue-600 px-6 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50 sm:w-auto"
             >
               Continue to workspace
             </button>

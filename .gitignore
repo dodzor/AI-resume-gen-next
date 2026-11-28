@@ -44,3 +44,8 @@ yarn-error.log*
 next-env.d.ts
 
 .cache/
+
+# local design screenshots
+/shots/
+
+shots/

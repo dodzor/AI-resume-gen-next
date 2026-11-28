@@ -163,7 +163,7 @@ export default function UsageGatedButton({
         onClick={handleClick}
         disabled={isDisabled && !isLocked}
         className={cn(
-          'flex items-center justify-center space-x-2 rounded-lg font-medium transition-colors active:brightness-95',
+          'flex min-h-11 items-center justify-center space-x-2 rounded-full font-medium transition-colors',
           getVariantClasses(),
           getSizeClasses(),
           className

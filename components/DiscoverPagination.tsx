@@ -1,11 +1,6 @@
 import Link from "next/link"
 
-const control =
-  "inline-flex h-11 items-center justify-center rounded-md border px-3 text-sm font-medium active:bg-muted sm:h-8 sm:px-2.5"
-const idle = `${control} border-border text-foreground hover:bg-muted/60`
-const current = `${control} min-w-8 border-blue-600 bg-blue-600 tabular-nums text-white`
-const numberClass = `${control} min-w-8 border-border tabular-nums text-foreground hover:bg-muted/60`
-const disabled = `${control} border-border text-muted-foreground opacity-40`
+const control = "btn btn--secondary btn--sm"
 
 export function discoverPageItems(page: number, pageCount: number) {
   const wanted = new Set<number>([1, pageCount])
@@ -35,19 +30,19 @@ export function DiscoverPagination({
   const items = discoverPageItems(page, pageCount)
 
   return (
-    <nav aria-label="Pagination" className={`flex flex-wrap items-center justify-center gap-1 ${className ?? ""}`}>
+    <nav aria-label="Pagination" className={`dj-pages ${className ?? ""}`}>
       {page > 1 ? (
-        <Link href={hrefFor(page - 1)} className={idle}>
+        <Link href={hrefFor(page - 1)} className={control}>
           Previous
         </Link>
       ) : (
-        <span className={disabled} aria-disabled="true">
+        <span className={control} aria-disabled="true">
           Previous
         </span>
       )}
       {items.map((item, index) =>
         item === "ellipsis" ? (
-          <span key={`ellipsis-${index}`} className="px-1 text-sm text-muted-foreground" aria-hidden="true">
+          <span key={`ellipsis-${index}`} className="dj-pages__gap" aria-hidden="true">
             …
           </span>
         ) : (
@@ -55,18 +50,18 @@ export function DiscoverPagination({
             key={item}
             href={hrefFor(item)}
             aria-current={item === page ? "page" : undefined}
-            className={item === page ? current : numberClass}
+            className={control}
           >
             {item.toLocaleString()}
           </Link>
         ),
       )}
       {page < pageCount ? (
-        <Link href={hrefFor(page + 1)} className={idle}>
+        <Link href={hrefFor(page + 1)} className={control}>
           Next
         </Link>
       ) : (
-        <span className={disabled} aria-disabled="true">
+        <span className={control} aria-disabled="true">
           Next
         </span>
       )}

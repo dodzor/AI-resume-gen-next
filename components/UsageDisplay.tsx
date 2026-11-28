@@ -44,9 +44,9 @@ export default function UsageDisplay({
   }
 
   const getProgressColor = (percentage: number): string => {
-    if (percentage < 50) return 'bg-green-500'
-    if (percentage < 80) return 'bg-yellow-500'
-    return 'bg-red-500'
+    if (percentage < 50) return 'bg-blue-600'
+    if (percentage < 80) return 'bg-amber-500'
+    return 'bg-rose-600'
   }
 
   const getPlanBadgeColor = (): string => {
@@ -101,7 +101,7 @@ export default function UsageDisplay({
 
   if (compact) {
     return (
-      <div className={`bg-white rounded-lg shadow p-4 ${className}`}>
+      <div className={`rounded-2xl bg-gray-50 p-4 sm:px-5 ${className}`}>
         <div className="flex items-center justify-between mb-3">
           <span className={`px-2 py-1 rounded text-xs font-medium ${getPlanBadgeColor()}`}>
             {planDisplayName(plan)}
@@ -181,7 +181,7 @@ function UsageItem({
     <div>
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-medium text-gray-700">{label}</span>
-        <span className="text-sm text-gray-600">
+        <span className="text-sm tabular-nums text-gray-600">
           {isUnlimitedLimit ? (
             <span className="text-green-600 font-medium">Unlimited</span>
           ) : (
@@ -195,9 +195,9 @@ function UsageItem({
         </span>
       </div>
       {!isUnlimitedLimit && (
-        <div className="w-full bg-gray-200 rounded-full h-2">
+        <div className="w-full bg-gray-200 rounded-full h-1.5">
           <div
-            className={`h-2 rounded-full transition-all ${getProgressColor(percentage)}`}
+            className={`h-1.5 rounded-full transition-all ${getProgressColor(percentage)}`}
             style={{ width: `${percentage}%` }}
           />
         </div>

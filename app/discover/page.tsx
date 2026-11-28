@@ -11,7 +11,7 @@ import { countryFromParam, countrySlug } from "@/lib/jobCountries"
 import type { SkillTerm } from "@/lib/jobSearch"
 import { loadMatchResume } from "@/lib/loadMatchResume"
 import { resumeMatchLabel, resumeSearchTerms } from "@/lib/resumeMatch"
-import { SiteHeader } from "@/components/SiteHeader"
+import { DiscoverShell } from "@/components/discover/DiscoverShell"
 import { features } from "@/config/features"
 
 const PAGE_SIZE = 20
@@ -203,47 +203,40 @@ export default async function DiscoverPage({
 
   return (
     <DiscoverRequestSpinner>
-    <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
+    <DiscoverShell>
+      <main id="top" className="dj">
+       <div className="wrap">
+        <div className="dj__head">
+          <p className="dj__kicker">Greenhouse</p>
+          <h1>Open roles</h1>
+          <p className="dj__lead">
+            {listingLead(remote, query, loaded.companyCount, country, resumeLabel)}
+          </p>
+        </div>
 
-      <main className="mx-auto max-w-3xl px-4 py-6 md:px-6 md:py-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
-          Greenhouse
-        </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-          Open roles
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {listingLead(remote, query, loaded.companyCount, country, resumeLabel)}
-        </p>
-
-        <form method="get" action="/discover" className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
+        <form method="get" action="/discover" className="dj__search">
           {remote ? <input type="hidden" name="remote" value="1" /> : null}
           {countryParamSlug ? <input type="hidden" name="country" value={countryParamSlug} /> : null}
           {requestedResume ? <input type="hidden" name="resume" value={requestedResume} /> : null}
-          <label className="sr-only" htmlFor="role-search">
-            Search titles and descriptions
+          <label className="field" htmlFor="role-search">
+            <span className="sr-only">Search titles and descriptions</span>
+            <input
+              id="role-search"
+              type="search"
+              name="q"
+              defaultValue={query}
+              placeholder="Search titles and descriptions"
+              maxLength={80}
+            />
           </label>
-          <input
-            id="role-search"
-            type="search"
-            name="q"
-            defaultValue={query}
-            placeholder="Search titles and descriptions"
-            maxLength={80}
-            className="min-h-11 min-w-0 flex-1 rounded-md border border-border bg-white px-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:border-blue-600 sm:text-sm"
-          />
-          <div className="flex gap-2">
-          <button
-            type="submit"
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted/60 active:bg-muted sm:flex-none"
-          >
+          <div className="btn-row">
+          <button type="submit" className="btn btn--primary">
             Search
           </button>
           {query ? (
             <Link
               href={discoverHref(1, undefined, undefined, remote, countryParamSlug, requestedResume)}
-              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted/60 active:bg-muted sm:flex-none"
+              className="btn btn--secondary"
             >
               Clear
             </Link>
@@ -251,7 +244,7 @@ export default async function DiscoverPage({
           </div>
         </form>
 
-        <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
+        <div className="dj__filters">
           <RemoteCheckbox checked={remote} href={discoverHref(1, undefined, query, !remote, countryParamSlug, requestedResume)} />
           <ResumeMatchToggle
             activeResumeId={requestedResume}
@@ -273,74 +266,63 @@ export default async function DiscoverPage({
         </div>
 
         {loaded.capped ? (
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="dj-muted">
             Showing the closest matches. A broad search does not list every role.
           </p>
         ) : null}
         {resumeMissing ? (
-          <p className="mt-3 text-sm text-muted-foreground">That resume could not be loaded.</p>
+          <p className="dj-muted">That resume could not be loaded.</p>
         ) : null}
 
         {loadError ? (
-          <p className="mt-8 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <p className="dj-error" role="alert">
             Software roles could not be loaded. Try again in a moment.
           </p>
         ) : (
           <>
             {resultsLabel && !resumeHasNoTerms ? (
-              <p className="mt-6 text-sm text-muted-foreground">{resultsLabel}</p>
+              <p className="dj__count">{resultsLabel}</p>
             ) : null}
             {jobs.length === 0 ? (
-              <p className="mt-8 text-sm text-muted-foreground">
+              <p className="dj__empty">
                 {emptyListing(remote, query, country, resumeLabel, resumeHasNoTerms)}
               </p>
             ) : (
               <>
-                <DiscoverPagination className="mt-4" page={page} pageCount={pageCount} hrefFor={hrefFor} />
-                <ol className="mt-4 divide-y divide-border rounded-xl border border-border bg-white">
+                <DiscoverPagination page={page} pageCount={pageCount} hrefFor={hrefFor} />
+                <ol className="dj-list">
                   {jobs.map((job, index) => {
                     const updated = formatUpdatedAt(job.updatedAt)
                     return (
-                      <li key={`${job.boardToken}-${job.id}`} className="px-4 py-4 md:px-5">
-                        <div className="flex items-start gap-3">
-                          <span className="mt-1 w-8 shrink-0 text-right text-xs font-medium tabular-nums text-slate-400 sm:w-14 sm:text-sm">
-                            {(start + index).toLocaleString()}
-                          </span>
-                          <div className="min-w-0">
-                            <a
-                              href={job.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="font-medium text-slate-900 hover:text-blue-700"
-                            >
-                              {job.title}
-                            </a>
-                            <p className="mt-1 text-sm text-muted-foreground">
-                              {job.companyName} · {job.location}
-                              {updated ? ` · Updated ${updated}` : ""}
-                            </p>
-                            {job.matchedInDescription ? (
-                              <p className="mt-1 text-xs font-medium text-blue-700">Matched in description</p>
-                            ) : null}
-                            <Link
-                              href={`/?tailorUrl=${encodeURIComponent(job.url)}`}
-                              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-900"
-                            >
-                              Use for an application
-                            </Link>
-                          </div>
+                      <li key={`${job.boardToken}-${job.id}`} className="dj-job">
+                        <span className="dj-job__n">{(start + index).toLocaleString()}</span>
+                        <div className="dj-job__body">
+                          <a href={job.url} target="_blank" rel="noreferrer" className="dj-job__title">
+                            {job.title}
+                          </a>
+                          <p className="dj-job__meta">
+                            {job.companyName} · {job.location}
+                            {updated ? ` · Updated ${updated}` : ""}
+                          </p>
+                          {job.matchedInDescription ? (
+                            <p className="dj-job__match">Matched in description</p>
+                          ) : null}
+                          <Link href={`/?tailorUrl=${encodeURIComponent(job.url)}`} className="link">
+                            Use for an application
+                          </Link>
                         </div>
                       </li>
                     )
                   })}
                 </ol>
-                <DiscoverPagination className="mt-6" page={page} pageCount={pageCount} hrefFor={hrefFor} />
+                <DiscoverPagination page={page} pageCount={pageCount} hrefFor={hrefFor} />
               </>
             )}
           </>
         )}
+       </div>
       </main>
-    </div>
+    </DiscoverShell>
     </DiscoverRequestSpinner>
   )
 }

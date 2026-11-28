@@ -57,8 +57,13 @@ export default function RootLayout({
   }
   
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} ${dmSans.variable} antialiased`}>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(location.pathname==="/"||location.pathname===""||location.pathname==="/free-resume-scanner"||location.pathname==="/pricing")document.documentElement.dataset.landing="";`,
+          }}
+        />
         {publishableKey ? (
           <ClerkProvider publishableKey={publishableKey}>
             <ConvexClientProvider>

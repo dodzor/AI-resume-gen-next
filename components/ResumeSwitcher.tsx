@@ -52,8 +52,8 @@ export default function ResumeSwitcher({
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-2 text-sm text-gray-500">
-        <span className="animate-spin">⏳</span>
+      <div className="flex items-center gap-2 text-sm text-gray-500" role="status">
+        <span className="rm-spinner rm-spinner--sm" aria-hidden="true" />
         <span>Loading...</span>
       </div>
     )
@@ -150,7 +150,8 @@ export default function ResumeSwitcher({
   }
 
   const actionButton =
-    'inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm transition-colors md:min-h-0 md:py-1.5'
+    'inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors md:min-h-10'
+  const outlineButton = 'border-[1.5px] border-gray-900 bg-transparent text-gray-900 hover:bg-gray-100'
 
   return (
     <div className="relative w-full sm:w-auto">
@@ -166,7 +167,7 @@ export default function ResumeSwitcher({
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
-            className={`${actionButton} min-w-[calc(50%-0.25rem)] flex-1 border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 active:bg-gray-100 sm:min-w-0 sm:flex-none`}
+            className={`${actionButton} min-w-[calc(50%-0.25rem)] flex-1 ${outlineButton} sm:min-w-0 sm:flex-none`}
           >
               Switch
             </button>
@@ -175,7 +176,7 @@ export default function ResumeSwitcher({
           <button
             type="button"
             onClick={onOpenMaster}
-            className={`${actionButton} min-w-[calc(50%-0.25rem)] flex-1 border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 active:bg-gray-100 sm:min-w-0 sm:flex-none`}
+            className={`${actionButton} min-w-[calc(50%-0.25rem)] flex-1 ${outlineButton} sm:min-w-0 sm:flex-none`}
           >
             Career record
           </button>
@@ -183,7 +184,7 @@ export default function ResumeSwitcher({
           {features.discoverJobs && (
           <Link
             href="/discover"
-            className={`${actionButton} min-w-[calc(50%-0.25rem)] flex-1 border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 active:bg-gray-100 sm:min-w-0 sm:flex-none`}
+            className={`${actionButton} min-w-[calc(50%-0.25rem)] flex-1 ${outlineButton} sm:min-w-0 sm:flex-none`}
           >
             Discover jobs
           </Link>
@@ -193,8 +194,8 @@ export default function ResumeSwitcher({
             onClick={handleCreateApplication}
             className={`${actionButton} w-full sm:w-auto ${
               isLimitReached
-                ? 'bg-gray-200 text-gray-500'
-                : 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800'
+                ? 'bg-gray-200 text-gray-600'
+                : 'bg-blue-600 text-white hover:bg-blue-700'
             }`}
             title={isLimitReached ? 'Application limit reached.' : features.careerRecord ? 'Copy evidence from the career record' : 'Start a new application'}
           >
@@ -206,7 +207,7 @@ export default function ResumeSwitcher({
       {isOpen && (resumes?.length ?? 0) > 0 && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
-          <div className="absolute inset-x-0 top-full z-20 mt-2 max-h-[min(24rem,70dvh)] overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg sm:inset-x-auto sm:right-0 sm:w-80">
+          <div className="absolute inset-x-0 top-full z-20 mt-2 max-h-[min(24rem,70dvh)] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-[0_18px_40px_-20px_rgb(16_24_40/0.35)] sm:inset-x-auto sm:right-0 sm:w-80">
             <div className="p-2">
               {features.careerRecord && master && (
                 <>

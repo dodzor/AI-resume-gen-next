@@ -1,0 +1,198 @@
+/* The signed-in workspace in the landing's system: logo paper (#f4f7fb), ink (#1a2330), the logo's
+   blue (#1152c5), Funnel Display and Funnel Sans, round corners, pill buttons that step and press.
+   Scoped to html[data-app] so portaled dialogs follow it. The resume paper keeps its template. */
+
+html[data-app] {
+  --rm-bg: #f4f7fb;
+  --rm-surface: #e6edf6;
+  --rm-ink: #1a2330;
+  --rm-muted: #3d4b60;
+  --rm-accent: #1152c5;
+  --rm-line: rgb(26 35 48 / 0.12);
+  --rm-line-soft: rgb(26 35 48 / 0.08);
+  --rm-shadow: 0 18px 40px -28px rgb(16 24 40 / 0.35);
+  --rm-display: "Funnel Display", system-ui, sans-serif;
+  --rm-text: "Funnel Sans", system-ui, sans-serif;
+  --rm-container: 1440px;
+  --rm-gut: 32px;
+  --rm-nav: 72px;
+
+  --radius: 0.875rem;
+
+  --color-blue-50: #eef3fb;
+  --color-blue-100: #e5eefb;
+  --color-blue-200: #c9d9f3;
+  --color-blue-300: #9dbbea;
+  --color-blue-400: #5f8fdc;
+  --color-blue-500: #2f6bd3;
+  --color-blue-600: #1152c5;
+  --color-blue-700: #0e46a8;
+  --color-blue-800: #11408f;
+  --color-blue-900: #0f3270;
+  --color-blue-950: #0b2350;
+
+  --color-gray-50: #f4f7fb;
+  --color-gray-100: #edf1f7;
+  --color-gray-200: #e1e7ef;
+  --color-gray-300: #ccd5e0;
+  --color-gray-400: #9aa6b5;
+  --color-gray-500: #5f6e83;
+  --color-gray-600: #4a586c;
+  --color-gray-700: #3d4b60;
+  --color-gray-800: #27313f;
+  --color-gray-900: #1a2330;
+  --color-gray-950: #111821;
+
+  --color-green-50: #edf6f2;
+  --color-green-100: #d7ece2;
+  --color-green-200: #b0d9c5;
+  --color-green-300: #82c0a2;
+  --color-green-400: #52a17d;
+  --color-green-500: #2f8461;
+  --color-green-600: #246f51;
+  --color-green-700: #1d5a42;
+  --color-green-800: #194a37;
+  --color-green-900: #153d2e;
+}
+
+html[data-app] {
+  --color-slate-50: var(--color-gray-50);
+  --color-slate-100: var(--color-gray-100);
+  --color-slate-200: var(--color-gray-200);
+  --color-slate-300: var(--color-gray-300);
+  --color-slate-400: var(--color-gray-400);
+  --color-slate-500: var(--color-gray-500);
+  --color-slate-600: var(--color-gray-600);
+  --color-slate-700: var(--color-gray-700);
+  --color-slate-800: var(--color-gray-800);
+  --color-slate-900: var(--color-gray-900);
+  --color-slate-950: var(--color-gray-950);
+  --color-neutral-200: var(--color-gray-200);
+  --color-neutral-700: var(--color-gray-700);
+  --color-neutral-800: var(--color-gray-800);
+  --color-neutral-900: var(--color-gray-900);
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-sky-100: var(--color-blue-100);
+  --color-sky-800: var(--color-blue-800);
+  --color-purple-50: var(--color-blue-50);
+  --color-purple-100: var(--color-blue-100);
+  --color-purple-200: var(--color-blue-200);
+  --color-purple-300: var(--color-blue-300);
+  --color-purple-500: var(--color-blue-500);
+  --color-purple-600: var(--color-blue-600);
+  --color-purple-700: var(--color-blue-700);
+  --color-purple-800: var(--color-blue-800);
+  --color-purple-900: var(--color-blue-900);
+  --color-emerald-50: var(--color-green-50);
+  --color-emerald-100: var(--color-green-100);
+  --color-emerald-600: var(--color-green-600);
+  --color-emerald-700: var(--color-green-700);
+  --color-emerald-800: var(--color-green-800);
+  --color-border: var(--rm-line);
+  --border: var(--rm-line);
+  --ring: var(--rm-accent);
+  background: var(--rm-bg);
+  color-scheme: light;
+}
+
+html[data-app] body {
+  background: var(--rm-bg);
+  color: var(--rm-ink);
+  font-family: var(--rm-text);
+}
+
+html[data-app] :is(h1, h2, h3):not([class*="resume-display"] *) {
+  font-family: var(--rm-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+html[data-app] ::selection { background: rgb(17 82 197 / 0.18); }
+
+html[data-app] :focus-visible { outline: 2px solid var(--rm-accent); outline-offset: 2px; }
+
+/* Pills step up on hover and press on click. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-app] .rm-app button.rounded-full:not(:disabled),
+  html[data-app] .rm-app a.rounded-full {
+    transition: transform 160ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  html[data-app] .rm-app button.rounded-full:not(:disabled):hover,
+  html[data-app] .rm-app a.rounded-full:hover { transform: translateY(-1px); }
+}
+html[data-app] .rm-app button.rounded-full:not(:disabled):active,
+html[data-app] .rm-app a.rounded-full:active { transform: translateY(1px) scale(0.985); }
+
+/* The shell */
+.rm-app { min-height: 100svh; display: flex; flex-direction: column; background: var(--rm-bg); color: var(--rm-ink); }
+.rm-wrap { width: 100%; max-width: var(--rm-container); margin-inline: auto; padding-inline: var(--rm-gut); }
+
+.rm-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--rm-bg); border-bottom: 1px solid var(--rm-line);
+}
+.rm-nav__bar {
+  min-height: var(--rm-nav);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  column-gap: 24px; row-gap: 8px; padding-block: 12px;
+}
+.rm-nav__logo { display: inline-flex; align-items: center; gap: 10px; font: 500 22px/1 var(--rm-display); letter-spacing: -0.02em; color: var(--rm-ink); text-decoration: none; }
+.rm-nav__logo img { width: 30px; height: 35px; object-fit: contain; display: block; }
+.rm-nav__work { min-width: 0; justify-self: end; display: grid; justify-items: end; gap: 4px; }
+.rm-nav__user { display: flex; align-items: center; }
+.rm-save { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--rm-muted); }
+.rm-save svg { width: 14px; height: 14px; }
+
+.rm-main { flex: 1; padding-block: 32px 48px; }
+
+.rm-panel {
+  background: #fff; color: var(--rm-ink);
+  border: 1px solid var(--rm-line); border-radius: 24px;
+  box-shadow: var(--rm-shadow);
+}
+
+.rm-spinner {
+  display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+  border: 2.5px solid rgb(17 82 197 / 0.18); border-top-color: var(--rm-accent);
+  animation: rm-spin 0.9s linear infinite;
+}
+.rm-spinner--sm { width: 12px; height: 12px; border-width: 2px; }
+@keyframes rm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .rm-spinner { animation-duration: 2.4s; }
+  html[data-app] .rm-app :is(button, a).rounded-full { transition: none !important; transform: none !important; }
+}
+
+.rm-loading { display: grid; justify-items: center; gap: 16px; text-align: center; color: var(--rm-muted); padding-block: 96px; }
+
+.rm-footer { background: var(--rm-ink); color: #f4f7fb; }
+.rm-footer__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px 32px; padding-block: 40px;
+}
+.rm-footer__mark { display: inline-flex; align-items: center; gap: 12px; font: 400 28px/1 var(--rm-display); letter-spacing: -0.03em; }
+.rm-footer__mark img { width: 30px; height: 35px; object-fit: contain; display: block; }
+.rm-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 14px; color: #c3cad4; }
+.rm-footer__legal :is(a, button) {
+  display: inline-flex; align-items: center; min-height: 44px; color: inherit;
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.rm-footer__legal :is(a, button):hover { color: #fff; text-decoration-color: currentColor; }
+
+@media (max-width: 1023px) {
+  html[data-app] { --rm-gut: 24px; }
+}
+@media (max-width: 639px) {
+  html[data-app] { --rm-gut: 16px; }
+  .rm-nav { position: relative; }
+  .rm-nav__work { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-items: stretch; }
+  .rm-nav__logo { font-size: 20px; }
+  .rm-main { padding-block: 16px 32px; }
+  .rm-panel { border-radius: 20px; }
+  .rm-footer__bar { padding-block: 32px; }
+}

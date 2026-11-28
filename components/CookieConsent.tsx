@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import Link from 'next/link'
 import { Analytics } from '@vercel/analytics/react'
 import { legal } from '@/config/legal'
@@ -53,12 +53,21 @@ export function CookieBanner() {
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
 
-  useEffect(() => {
-    setOpen(readChoice() === null)
+  useLayoutEffect(() => {
+    const sync = () => {
+      const landing = document.documentElement.hasAttribute('data-landing')
+      setOpen(!landing && readChoice() === null)
+    }
+    sync()
     setReady(true)
+    const obs = new MutationObserver(sync)
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-landing'] })
     const reopen = () => setOpen(true)
     window.addEventListener(OPEN_EVENT, reopen)
-    return () => window.removeEventListener(OPEN_EVENT, reopen)
+    return () => {
+      obs.disconnect()
+      window.removeEventListener(OPEN_EVENT, reopen)
+    }
   }, [])
 
   if (!ready || !open) return null
@@ -68,7 +77,7 @@ export function CookieBanner() {
       role="dialog"
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-body"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-300 bg-white shadow-[0_-8px_30px_rgba(15,23,42,0.08)]"
+      className="cookie-banner fixed inset-x-0 bottom-0 z-50 border-t border-slate-300 bg-white shadow-[0_-8px_30px_rgba(15,23,42,0.08)]"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 md:flex-row md:items-end md:justify-between md:px-6">
         <div className="max-w-3xl">
@@ -113,9 +122,25 @@ export function CookieBanner() {
   )
 }
 
+/** Hidden on the landing page and the workspace after mount, so the first server and client render match. */
 export function LegalFooter() {
+  const [hide, setHide] = useState(false)
+
+  useLayoutEffect(() => {
+    const sync = () => {
+      const html = document.documentElement
+      setHide(html.hasAttribute('data-landing') || html.hasAttribute('data-app'))
+    }
+    sync()
+    const obs = new MutationObserver(sync)
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-landing', 'data-app'] })
+    return () => obs.disconnect()
+  }, [])
+
+  if (hide) return null
+
   return (
-    <footer className="border-t border-border bg-white px-4 py-5 text-xs text-slate-500">
+    <footer className="site-legal border-t border-border bg-white px-4 py-5 text-xs text-slate-500">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1">
         <Link href="/privacy" className="inline-flex min-h-11 items-center px-2 hover:text-slate-800">
           Privacy policy

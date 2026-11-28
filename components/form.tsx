@@ -1611,12 +1611,12 @@ export default function Form({
                                 disabled={!isAccessible}
                                 aria-current={active ? 'step' : undefined}
                                 aria-label={step.title}
-                                className={`flex h-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold active:brightness-95 disabled:cursor-not-allowed ${
+                                className={`flex h-11 shrink-0 items-center justify-center rounded-full text-sm font-medium disabled:cursor-not-allowed ${
                                     active
                                         ? 'bg-blue-600 px-4 text-white'
                                         : done
-                                        ? 'w-11 bg-green-500 text-white'
-                                        : 'w-11 bg-gray-200 text-gray-500'
+                                        ? 'w-11 bg-blue-100 text-blue-800'
+                                        : 'w-11 bg-gray-100 text-gray-500'
                                 }`}
                             >
                                 {active ? `${step.id}. ${step.title}` : step.id}
@@ -1633,14 +1633,14 @@ export default function Form({
                                     type="button"
                                     onClick={() => goToStep(step.id)}
                                     title={step.title}
-                                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-200 ${
+                                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium tabular-nums ${
                                         step.id === currentStep
-                                            ? 'bg-blue-600 text-white shadow-lg'
+                                            ? 'bg-blue-600 text-white shadow-[0_8px_20px_-10px_rgb(17_82_197/0.8)]'
                                             : step.id <= maxStepReached
-                                            ? 'bg-green-500 text-white cursor-pointer hover:bg-green-600'
+                                            ? 'bg-blue-100 text-blue-800 cursor-pointer hover:bg-blue-200'
                                             : isAccessible
-                                            ? 'bg-gray-200 text-gray-600 cursor-pointer hover:bg-gray-300'
-                                            : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                            ? 'bg-gray-100 text-gray-600 cursor-pointer hover:bg-gray-200'
+                                            : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                                     }`}
                                     disabled={!isAccessible}
                         >
@@ -1653,16 +1653,16 @@ export default function Form({
                             )}
                         </button>
                         {index < STEPS.length - 1 && (
-                            <div className={`${showPreview ? 'w-2 md:w-4 lg:w-8' : 'w-4 md:w-8 lg:w-16'} h-1 mx-0.5 md:mx-1 rounded-full transition-all duration-200 ${
-                                step.id <= maxStepReached ? 'bg-green-500' : 'bg-gray-200'
+                            <div className={`${showPreview ? 'w-2 md:w-4 lg:w-8' : 'w-4 md:w-8 lg:w-16'} h-0.5 mx-0.5 md:mx-1 rounded-full transition-colors duration-200 ${
+                                step.id <= maxStepReached ? 'bg-blue-300' : 'bg-gray-200'
                             }`} />
                         )}
                     </div>
                     )
                     })}
             </div>
-            <div className="text-center">
-                <h2 className="mb-2 text-xl font-semibold text-gray-800 md:text-2xl">
+            <div className="border-t border-gray-200 pt-6">
+                <h2 className="mb-2 text-[28px] leading-tight text-gray-900 md:text-[36px]">
                     {STEPS[currentStep - 1].title}
                 </h2>
                 <p className="text-sm text-gray-600 md:text-base">
@@ -2866,7 +2866,7 @@ export default function Form({
                                             type="button"
                                             onClick={() => handleImproveExperience(index)}
                                             disabled={improvingExperienceIndex === index || !exp.description?.trim()}
-                                            className={`w-full px-4 py-3 rounded-lg font-medium transition duration-200 flex items-center justify-center space-x-2 bg-purple-600 text-white hover:bg-purple-700 ${
+                                            className={`w-full px-4 py-3 rounded-full font-medium transition duration-200 flex items-center justify-center space-x-2 bg-blue-600 text-white hover:bg-blue-700 ${
                                                 improvingExperienceIndex === index || !exp.description?.trim()
                                                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                                                     : 'bg-purple-600 text-white hover:bg-purple-700'
@@ -3591,22 +3591,22 @@ export default function Form({
 
     if (isFormCompleted) {
         return (
-            <div className="mb-8 rounded-xl bg-white p-4 shadow-lg sm:p-6 lg:p-8">
+            <div className="rm-panel mb-8 p-5 sm:p-8 lg:p-10">
                 <div className="text-center">
                     <div className="mb-6">
-                        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                        <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg className="w-8 h-8 text-blue-700" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                             </svg>
                         </div>
-                        <h2 className="text-2xl font-semibold text-gray-800 mb-2">Resume Generated!</h2>
+                        <h2 className="text-[32px] leading-tight text-gray-900 mb-2">Resume Generated!</h2>
                         <p className="text-gray-600">Your AI-powered resume is ready. You can edit your information anytime.</p>
                     </div>
                     
                     <button
                         type="button"
                         onClick={handleEditInfo}
-                        className="bg-blue-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-200 flex items-center justify-center space-x-2 mx-auto"
+                        className="bg-blue-600 text-white font-medium min-h-12 px-6 rounded-full hover:bg-blue-700 flex items-center justify-center space-x-2 mx-auto"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -3620,7 +3620,7 @@ export default function Form({
 
     return (
         <>
-            <div className="mx-auto w-full min-w-0 max-w-5xl rounded-xl bg-white p-4 shadow-lg sm:p-6 lg:p-8" style={{ overflow: 'visible' }}>
+            <div className="rm-panel mx-auto w-full min-w-0 max-w-5xl p-4 sm:p-6 lg:p-8" style={{ overflow: 'visible' }}>
                 {/* Usage Display - Compact version in header */}
                 <div className="mb-6">
                     <UsageDisplay compact={true} showUpgradeButton={true} />
@@ -3647,10 +3647,10 @@ export default function Form({
                             type="button"
                             onClick={prevStep}
                             disabled={currentStep === 1}
-                            className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg px-3 py-3 font-medium transition duration-200 active:brightness-95 md:flex-none ${
+                            className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] px-5 font-medium md:flex-none ${
                                 currentStep === 1
-                                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300 active:bg-gray-400'
+                                    ? 'border-gray-200 text-gray-400 cursor-not-allowed'
+                                    : 'border-gray-900 text-gray-900 hover:bg-gray-100'
                             }`}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3663,10 +3663,10 @@ export default function Form({
                             <button
                                 type="button"
                                 onClick={() => setShowPreview(!showPreview)}
-                                className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg px-3 py-3 font-medium transition duration-200 active:brightness-95 md:flex-none ${
+                                className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-4 whitespace-nowrap md:px-5 font-medium md:flex-none ${
                                     showPreview
-                                        ? 'bg-blue-100 text-blue-700 hover:bg-blue-200 active:bg-blue-300'
-                                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300 active:bg-gray-400'
+                                        ? 'bg-blue-100 text-blue-800 hover:bg-blue-200'
+                                        : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                                 }`}
                             >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3687,7 +3687,7 @@ export default function Form({
                             type="button"
                             onClick={nextStep}
                             disabled={!validateStep(currentStep)}
-                            className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-medium transition duration-200 active:brightness-95 md:w-auto ${
+                            className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-7 font-medium md:w-auto ${
                                 validateStep(currentStep)
                                     ? 'bg-blue-600 text-white hover:bg-blue-700'
                                     : 'bg-gray-100 text-gray-400 cursor-not-allowed'
@@ -3704,7 +3704,7 @@ export default function Form({
                                 type="button"
                                 onClick={handleCopyToClipboard}
                                 disabled={isGenerating || !validateStep(currentStep)}
-                                className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-3 font-semibold text-slate-700 shadow-sm transition duration-200 hover:bg-slate-50 active:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 md:flex-none"
+                                className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-gray-900 bg-transparent px-5 font-medium text-gray-900 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 md:flex-none"
                             >
                                 <span>Copy</span>
                             </button>
@@ -3713,10 +3713,10 @@ export default function Form({
                                 onClick={handleDownloadPDF}
                                 disabled={!pdfJobLocked && (isDownloading || isGenerating || !validateStep(currentStep))}
                                 title={pdfJobLocked ? 'This job description is a new application.' : undefined}
-                                className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold transition duration-200 md:flex-none md:px-8 ${
+                                className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-6 font-medium md:flex-none md:px-8 ${
                                     pdfJobLocked
                                         ? 'bg-gray-200 text-gray-500 cursor-pointer'
-                                        : 'bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg hover:from-green-700 hover:to-emerald-700 active:from-green-800 active:to-emerald-800 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 md:hover:scale-105'
+                                        : 'bg-blue-600 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50'
                                 }`}
                             >
                                 {isDownloading ? (

@@ -286,11 +286,11 @@ export default function Result({ formData, generatedResume, currentStep, showPre
 
     return (
         <>
-            <div className={`bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8 h-full flex flex-col ${showForm === false ? 'lg:max-w-[800px] lg:mx-auto' : ''}`}>
+            <div className={`rm-panel p-4 sm:p-6 lg:p-8 h-full flex flex-col ${showForm === false ? 'lg:max-w-[800px] lg:mx-auto' : ''}`}>
                 {/* {isPreview && ( */}
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
-                        <h2 className="text-lg sm:text-xl font-semibold text-gray-800 flex items-center">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <h2 className="text-xl sm:text-2xl text-gray-900 flex items-center">
+                            <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                             </svg>
@@ -303,10 +303,10 @@ export default function Result({ formData, generatedResume, currentStep, showPre
                             aria-pressed={showScan}
                             data-testid="eleven-second-scan-toggle"
                             onClick={() => setShowScan((on) => !on)}
-                            className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium transition duration-200 active:brightness-95 ${
+                            className={`min-h-11 rounded-full px-4 text-sm font-medium ${
                               showScan
-                                ? 'bg-slate-900 text-white'
-                                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                                ? 'bg-gray-900 text-white'
+                                : 'border-[1.5px] border-gray-900 bg-transparent text-gray-900 hover:bg-gray-100'
                             }`}
                           >
                             {showScan ? 'Hide 11-second scan' : 'Show 11-second scan'}
@@ -315,9 +315,9 @@ export default function Result({ formData, generatedResume, currentStep, showPre
                         {setShowForm && (
                           <button
                             onClick={() => setShowForm(!showForm)}
-                            className={`flex min-h-11 items-center space-x-2 rounded-lg px-3 py-1.5 text-sm font-medium transition duration-200 active:brightness-95 ${
+                            className={`flex min-h-11 items-center space-x-2 rounded-full px-4 text-sm font-medium ${
                               showForm
-                                ? 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                ? 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                                 : 'bg-blue-600 text-white hover:bg-blue-700'
                             }`}
                           >
@@ -354,7 +354,7 @@ export default function Result({ formData, generatedResume, currentStep, showPre
                         setPageMode('fit')
                         setPageOpen(true)
                     }}
-                    className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 px-4 text-center active:bg-gray-100 md:hidden"
+                    className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-2xl border border-gray-200 bg-gray-100 px-4 text-center active:bg-gray-200 md:hidden"
                 >
                     <span className="text-base font-semibold text-gray-900">View resume</span>
                     <span className="text-sm text-gray-500">Full page, same layout as the PDF</span>
@@ -362,7 +362,7 @@ export default function Result({ formData, generatedResume, currentStep, showPre
                 <div
                     data-testid="eleven-second-preview"
                     data-scan-active={showScan ? 'true' : 'false'}
-                    className={`hidden min-w-0 flex-1 overflow-x-auto overflow-y-auto rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 p-3 custom-scrollbar sm:p-6 min-h-[300px] md:block lg:min-h-0 ${showForm === false ? 'lg:max-w-[800px] lg:mx-auto' : ''} ${showScan ? 'scan-active' : ''}`}
+                    className={`hidden min-w-0 flex-1 overflow-x-auto overflow-y-auto rounded-2xl border border-gray-200 bg-gray-100 p-3 custom-scrollbar sm:p-6 min-h-[300px] md:block lg:min-h-0 ${showForm === false ? 'lg:max-w-[800px] lg:mx-auto' : ''} ${showScan ? 'scan-active' : ''}`}
                 >
                     {previewContent ? (
                         <div className={finalDisplayClassName} dangerouslySetInnerHTML={{ __html: displayHtml }} />

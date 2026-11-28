@@ -1,0 +1,249 @@
+{
+ "start": "2026-11-28T13:27:47.382Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-28T13:29:45.224Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-28T13:32:31.622Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-28T13:37:00.782Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 2,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3000/pricing",
+  "root": null,
+  "kind": "software",
+  "category": "prices for a resume tool that tailors a resume to one job description",
+  "primary": "Get this search",
+  "rounds": 3,
+  "start": "2026-11-28T13:27:47.382Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "f470596c44ef798c:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "f470596c44ef798c",
+ "page": "http://localhost:3000/pricing",
+ "found": {
+  "fails": [
+   {
+    "check": "split-pair",
+    "where": "section#usage > div.wrap > div.grid.grid--top \"Applications, counted per resumeOne tail\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 623, the first split's at 732 (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#usage > div.wrap > div.grid.grid--top \"Applications, counted per resumeOne tail\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.span-2.footer__col:nth-of-type(2) > ul > li:nth-of-type(2) > a \"Applications\"",
+    "msg": "body text over a effect reads at 1.0:1 at its worst tenth (needs 4.5:1), on a busy ground (and 1 more like it: \"Try free scanner\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.span-2.footer__col:nth-of-type(2) > ul > li:nth-of-type(2) > a \"Applications\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#read > div.wrap > p.mo-wh__text \"This search ends after 30 days. Nothing \"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--plan:nth-of-type(2) > h3 \"This search\"",
+    "msg": "the card title \"This search\" names no product, part, place or section (2 card titles like it) (and 1 more like it: \"Still looking\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--collage / section#plans",
+    "msg": "180px between these sections, -25% against the median 241px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#questions / footer#contact",
+    "msg": "uneven space at the edge of a band: 184px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#questions \"Questions about billing\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions about billing\" 119); 55 words a screen across the page (276 words in 5 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "progress-bar",
+    "where": "div.ui.d-win > div.d-win__body > div.d-main > div.u-meter \"3 of 8 used 27 days left Senior frontend\"",
+    "msg": "a progress or meter bar on the page, like the one in \"3 of 8 used 27 days left Senio\": the house rules have no drag or progress bars",
+    "fix": "show the figure in words or as a number (\"2 of 5 done\"), not as a bar that fills",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"One search, paid once\"",
+    "msg": "46% of the section is empty: 32px of empty rows between its content, 144px under its last (div.footer__legal), 22% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > button.btn.btn--primary:nth-of-type(2) \"get this search\"",
+    "msg": "\"get this search\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.wrap > div.closing__links > div.footer__legal > button.legal-btn \"Cookie settings\"",
+    "msg": "a 90x20px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#plans / section#usage",
+    "msg": "uneven space at the edge of a band: 146px outside its edge, 93px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 110,
+   "layout": 6
+  }
+ },
+ "open": [
+  {
+   "check": "split-pair",
+   "where": "section#usage > div.wrap > div.grid.grid--top \"Applications, counted per resumeOne tail\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 623, the first split's at 732 (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#usage > div.wrap > div.grid.grid--top \"Applications, counted per resumeOne tail\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.span-2.footer__col:nth-of-type(2) > ul > li:nth-of-type(2) > a \"Applications\"",
+   "msg": "body text over a effect reads at 1.0:1 at its worst tenth (needs 4.5:1), on a busy ground (and 1 more like it: \"Try free scanner\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.span-2.footer__col:nth-of-type(2) > ul > li:nth-of-type(2) > a \"Applications\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 11,
+ "at": "2026-11-28T13:37:00.782Z",
+ "openTold": true
+}

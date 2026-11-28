@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000/pricing",
+ "root": null,
+ "kind": "software",
+ "category": "prices for a resume tool that tailors a resume to one job description",
+ "primary": "Get this search",
+ "rounds": 3,
+ "start": "2026-11-28T13:27:47.382Z",
+ "by": "gate.mjs --start"
+}
